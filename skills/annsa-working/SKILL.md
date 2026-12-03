@@ -2,7 +2,7 @@
 name: annsa-working
 # Generated from backend/scripts/skill_annsa_working.py; do not edit by hand.
 description: "Teaches your agent to work from Annsa: take the next priority, follow the plan, and prove what shipped. Use at the start of any session that reads or writes Annsa, and when a call fails."
-version: 5.45.0
+version: 5.48.0
 updated: 2026-12-03
 ---
 
@@ -45,6 +45,7 @@ The first reply on a connection carries `who`. Read it before your first write.
 - A `note` takes `lesson_kind`: `gotcha` (a trap), `failure` (what you tried that did not work) or `ruled_out` (an option you set aside). The next agent reads them first, in `picking_up` on `annsa.spec`. No `lesson_kind` is a plain note.
 - `annsa.file`: submit feedback or a finding, or propose a priority (section 4).
 - `annsa.decide`: propose a principle, or `learn` one lesson (a person can undo it).
+- Settled a choice the next agent will meet while you build (a library, a data shape, a pattern)? Propose it as a principle when you decide, not at the end: one line on what and why. It applies at once, and the next agent reads principles before notes.
 - `annsa.board`: merge (it retires numbers for good), place on a bet, list bets, create a bet (it goes last, with a metric you write), change a bet's `bucket` and `aim_pct`, correct a title, propose a severity, propose closing a finished cycle or bet (`op=propose_close`; a person confirms). A bet's title, metric, rank and owner stay a person's, and so does closing.
 - `annsa.share` is not yours. It tells customers, and an email cannot be unsent, so an agent credential is refused it and nothing is sent. Say the work is ready to share in a note; a person sends it.
 - A person's only — an agent credential is refused these: `add_transcript`, `answer`, `approve_findings`, `ask_back`, `assign`, `choose`, `custom_field`, `direct`, `dispatch`, `import_direction`, `park`, `retract`, `sign`. An agent may use these only in part: `bet` (create, list, propose_close, update), `correct` (detail, marketing, ruled_out, title), `direction` (comment, get, list, update), `principle` (list, propose), `view` (create, delete, list, update). An agent's `severity` is a proposal until a person types the P; quote it as proposed.
@@ -89,6 +90,7 @@ Merged is not deployed, deployed is not verified, verified is not confirmed by t
 - A line you proved in part: `covers=partial gap="what is not proven"`. A line you have not checked yet: `state=pending reason="…" until=YYYY-MM-DD`. Neither counts as verified, and annsa.spec shows each line's `proof.state`: checked, partial, noscreen (a `(proof: screen)` line with no picture), pending, open, left (shipped without proof) or stale.
 - For a line about what a person sees, add `media=true media_type=image/png media_bytes=N`. The reply gives an upload link; send the file with the curl line it shows. Never put the image in the call. PNG or WebP up to 5 MB, MP4 up to 25 MB. A person sees it beside the line in the app only, so check the screenshot shows nothing you would not show them.
 - A line you could not check stays unchecked, and you say so. A line that fails: no `verify`, no `ship`; `note` what you saw with the URL, fix it, and check again after the next deploy.
+- After your own checks, ask a different seat, or a fresh helper given only the Done When lines and the live URLs and never your build notes, to rerun the decisive lines and verify them under its own label. annsa.spec marks each such line `independent: true` and the block says `independent: "2 of 5"`. It is a record, not a gate: ship does not wait for it. If its result disagrees with yours, raise `annsa.work escalate purpose=decision topic="Checker and builder disagree on #N"` with two options that say what choosing each does (`A - Builder's reading: …`, `B - Checker's reading: …`) and no `recommend`: that topic is the one decision allowed without one.
 - `ship` after the checks, not on merge, with `pr_url` and any `learned`.
 - Releasing to production is a person's decision. Follow the workspace's rule for deploys.
 
@@ -114,6 +116,6 @@ Merged is not deployed, deployed is not verified, verified is not confirmed by t
 
 ## Changes
 
-- 5.45.0 (2026-12-03): Right after claim, write files_to_touch with the paths you expect to change, so two agents on the same files hear before they collide.
-- 5.44.0 (2026-11-23): annsa.share is said once, and truthfully: an agent credential is refused it, so it is not listed among the write tools.
-- 5.43.0 (2026-11-18): annsa.board bet op=propose_close: an agent asks a person to close a finished cycle or bet; priorities says when one is ready.
+- 5.48.0 (2026-12-03): A checker that disagrees with the builder escalates with topic "Checker and builder disagree on #N", the one decision the server takes without a recommend.
+- 5.47.0 (2026-12-03): A choice you settle mid-build that the next agent will meet is proposed as a principle when you decide; ship's reply says so too.
+- 5.46.0 (2026-12-03): Section 5: after your own checks, ask a different seat, or a fresh helper given only the Done When lines and live URLs, to rerun the decisive lines; if it disagrees, escalate a decision with both readings. annsa.spec says which lines a different seat checked (`independent`).

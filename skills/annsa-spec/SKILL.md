@@ -2,8 +2,8 @@
 name: annsa-spec
 # Generated from backend/scripts/skill_annsa_spec.py; do not edit by hand.
 description: "Teaches your agent to write a spec from your customers' feedback, with Done When lines it has to prove. Use when you hold a priority and write its sections."
-version: 1.9.0
-updated: 2026-11-27
+version: 1.10.0
+updated: 2026-12-03
 ---
 
 # Writing a spec
@@ -42,6 +42,7 @@ The door nudges when a title carries an engine word or runs past 90 characters; 
 - Provable the day it ships. Anything that needs time to show (ranking, traffic, feedback going quiet) is an experiment, not a Done When line: name its metric and the date you will check it, and it never holds the row in building.
 - If no way exists yet to prove a line, building that check is part of the work, or its own sub-priority when it is big. Say which in What to build.
 - If a line can't be proven at all, ask the person before you build, not after.
+- A bug's Done When includes at least one edge-case line: an empty value, a repeat, a failure, a limit, or another account. The write reply says so when none does.
 
 **Filing a finding:** Send `severity` (P0–P3) with a one-line `severity_reason` on every finding. A finding ranks by severity first and has no account spread or revenue to fall back on, so one without a severity sits at the bottom of the board. A person's severity always wins.
 
@@ -178,6 +179,6 @@ Each update: `id`, `section`, `reason`, `proposed_text`, `previous_text`, `propo
 
 ## Changes
 
+- 1.10.0 (2026-12-03): A bug's Done When includes at least one edge-case line; the write reply says so when none does.
 - 1.9.0 (2026-11-27): What makes a good Done When line: one outcome, provable the day it ships, build the check if none exists, ask when a line can't be proven.
 - 1.8.0 (2026-11-17): Form, program and job are custom fields now, not Marketing fields; draft-by is worked out from the publish date.
-- 1.7.0 (2026-11-16): A Marketing piece ships with its live link (published_url), after a person's yes.

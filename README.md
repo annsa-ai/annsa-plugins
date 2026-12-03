@@ -73,6 +73,7 @@ Your agent opens a browser to sign in to Annsa. Then ask: "What should I work on
 
 ## What's new
 
+- **1.1.2:** A second agent reruns the key Done When checks, and the spec shows which lines it checked; when it disagrees with the builder, you get both readings to choose from. A bug's Done When gets a note when no line covers an edge case. A choice your agent settles while building is proposed as a principle when it decides.
 - **1.1.1:** Right after it claims a priority, your agent lists the files it expects to change, so two agents on the same files hear about it before they collide.
 - **1.1.0:** Your agent writes Done When lines it can prove the day the work ships: one outcome per line, and anything that needs time to show becomes an experiment with a date. Marketing posts ship with their live link. Your agent can read and set your custom fields, like Form, and ask you to close a finished cycle or bet.
 
