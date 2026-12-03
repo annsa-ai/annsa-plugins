@@ -73,6 +73,7 @@ Your agent opens a browser to sign in to Annsa. Then ask: "What should I work on
 
 ## What's new
 
+- **1.1.1:** Right after it claims a priority, your agent lists the files it expects to change, so two agents on the same files hear about it before they collide.
 - **1.1.0:** Your agent writes Done When lines it can prove the day the work ships: one outcome per line, and anything that needs time to show becomes an experiment with a date. Marketing posts ship with their live link. Your agent can read and set your custom fields, like Form, and ask you to close a finished cycle or bet.
 
 ## Docs
