@@ -2,8 +2,8 @@
 name: annsa-working
 # Generated from backend/scripts/skill_annsa_working.py; do not edit by hand.
 description: "Teaches your agent to work from Annsa: take the next priority, follow the plan, and prove what shipped. Use at the start of any session that reads or writes Annsa, and when a call fails."
-version: 5.44.0
-updated: 2026-11-23
+version: 5.45.0
+updated: 2026-12-03
 ---
 
 # Working with Annsa
@@ -41,6 +41,7 @@ The first reply on a connection carries `who`. Read it before your first write.
 
 - `annsa.work`: claim, write one section of a spec you hold, note, verify a Done When line, escalate an ask, hand off or unclaim (with `next_action` and `ruled_out`), ship. Unclaiming is not closing: work that will not be done is closed with `close` and a `reason`, only when a person has said to close it. `close` works in one call even with a claim or a PR on the row.
 - A `claim` on a spec with no Problem needs `problem`, one line: `claim problem="When an agent claims a priority with a blank Problem, a person can't see what it is solving."`. Without it the claim is refused with an example. A spec that isn't buildable yet can still be claimed, so you can write what it lacks: a UI priority needs a `Design reference:` line and checked files. Setting it ready is refused until it has them. `annsa.spec` shows `ready_to_build` (`have` of `need`).
+- Right after `claim`, write `files_to_touch` with the paths you expect to change, one per line marked `(modify)` or `(new)`. Annsa compares them with other active claims and the reply warns you when someone else is on the same files. A record, not a gate: nothing is refused. A PR you attach fills an empty section for you.
 - A `note` takes `lesson_kind`: `gotcha` (a trap), `failure` (what you tried that did not work) or `ruled_out` (an option you set aside). The next agent reads them first, in `picking_up` on `annsa.spec`. No `lesson_kind` is a plain note.
 - `annsa.file`: submit feedback or a finding, or propose a priority (section 4).
 - `annsa.decide`: propose a principle, or `learn` one lesson (a person can undo it).
@@ -113,6 +114,6 @@ Merged is not deployed, deployed is not verified, verified is not confirmed by t
 
 ## Changes
 
+- 5.45.0 (2026-12-03): Right after claim, write files_to_touch with the paths you expect to change, so two agents on the same files hear before they collide.
 - 5.44.0 (2026-11-23): annsa.share is said once, and truthfully: an agent credential is refused it, so it is not listed among the write tools.
 - 5.43.0 (2026-11-18): annsa.board bet op=propose_close: an agent asks a person to close a finished cycle or bet; priorities says when one is ready.
-- 5.42.0 (2026-11-17): Custom fields: a workspace has up to 3 custom fields (like Form). annsa.board custom_field lists them, adds a value and sets a priority's values; a person creates a field.
