@@ -2,7 +2,7 @@
 name: annsa-working
 # Generated from backend/scripts/skill_annsa_working.py; do not edit by hand.
 description: "Teaches your agent to work from Annsa: take the next priority, follow the plan, and prove what shipped. Use at the start of any session that reads or writes Annsa, and when a call fails."
-version: 5.47.0
+version: 5.48.0
 updated: 2026-12-03
 ---
 
@@ -90,7 +90,7 @@ Merged is not deployed, deployed is not verified, verified is not confirmed by t
 - A line you proved in part: `covers=partial gap="what is not proven"`. A line you have not checked yet: `state=pending reason="…" until=YYYY-MM-DD`. Neither counts as verified, and annsa.spec shows each line's `proof.state`: checked, partial, noscreen (a `(proof: screen)` line with no picture), pending, open, left (shipped without proof) or stale.
 - For a line about what a person sees, add `media=true media_type=image/png media_bytes=N`. The reply gives an upload link; send the file with the curl line it shows. Never put the image in the call. PNG or WebP up to 5 MB, MP4 up to 25 MB. A person sees it beside the line in the app only, so check the screenshot shows nothing you would not show them.
 - A line you could not check stays unchecked, and you say so. A line that fails: no `verify`, no `ship`; `note` what you saw with the URL, fix it, and check again after the next deploy.
-- After your own checks, ask a different seat, or a fresh helper given only the Done When lines and the live URLs and never your build notes, to rerun the decisive lines and verify them under its own label. annsa.spec marks each such line `independent: true` and the block says `independent: "2 of 5"`. It is a record, not a gate: ship does not wait for it. If its result disagrees with yours, raise `annsa.work escalate purpose=decision` with both readings as options and no `recommend`.
+- After your own checks, ask a different seat, or a fresh helper given only the Done When lines and the live URLs and never your build notes, to rerun the decisive lines and verify them under its own label. annsa.spec marks each such line `independent: true` and the block says `independent: "2 of 5"`. It is a record, not a gate: ship does not wait for it. If its result disagrees with yours, raise `annsa.work escalate purpose=decision topic="Checker and builder disagree on #N"` with two options that say what choosing each does (`A - Builder's reading: …`, `B - Checker's reading: …`) and no `recommend`: that topic is the one decision allowed without one.
 - `ship` after the checks, not on merge, with `pr_url` and any `learned`.
 - Releasing to production is a person's decision. Follow the workspace's rule for deploys.
 
@@ -116,6 +116,6 @@ Merged is not deployed, deployed is not verified, verified is not confirmed by t
 
 ## Changes
 
+- 5.48.0 (2026-12-03): A checker that disagrees with the builder escalates with topic "Checker and builder disagree on #N", the one decision the server takes without a recommend.
 - 5.47.0 (2026-12-03): A choice you settle mid-build that the next agent will meet is proposed as a principle when you decide; ship's reply says so too.
 - 5.46.0 (2026-12-03): Section 5: after your own checks, ask a different seat, or a fresh helper given only the Done When lines and live URLs, to rerun the decisive lines; if it disagrees, escalate a decision with both readings. annsa.spec says which lines a different seat checked (`independent`).
-- 5.45.0 (2026-12-03): Right after claim, write files_to_touch with the paths you expect to change, so two agents on the same files hear before they collide.
