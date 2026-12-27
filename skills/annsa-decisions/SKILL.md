@@ -2,8 +2,8 @@
 name: annsa-decisions
 # Generated from backend/scripts/skill_annsa_decisions.py; do not edit by hand.
 description: "Teaches your agent when to bring a decision to you, and how to follow your answer. Use when a question changes scope, affects customers or needs a real choice."
-version: 1.3.0
-updated: 2026-11-10
+version: 1.3.1
+updated: 2026-12-13
 ---
 
 # Decisions
@@ -61,7 +61,7 @@ Three questions, in order:
 - `purpose` — decision | help | gap | update
 - `ask` — the ask itself, one line
 - `options` — short labels, only for a decision — "A - human only", "B - agent and human" *(optional)*
-- `recommend` — which option you'd take, by its letter — required on a decision *(optional)*
+- `recommend` — which option you'd take, by its letter or its exact words — required on a decision *(optional)*
 - `principle` — the rule that would let an agent resolve this next time — it invites the rule, not a sentence about the agent
 
 An example — this is the register:
@@ -189,6 +189,6 @@ The section as it stands, plus one line quoting the decision: *"Decision (12 Sep
 
 ## Changes
 
+- 1.3.1 (2026-12-13): recommend takes an option's letter or its exact words.
 - 1.3.0 (2026-11-10): The description is one plain line, so plugin directories show it.
 - 1.2.0 (2026-10-25): purpose names an ask; set_severity replaces severity. Old names are refused with the new one.
-- 1.1.0 (2026-10-15): A decision names the option you'd take: escalate refuses one without recommend.
